@@ -1,34 +1,23 @@
 <!--
 SYNC IMPACT REPORT
 ==================
-Version change: [unversioned template] → 1.0.0
-Bump rationale: Initial ratification of the project constitution. All placeholder
-tokens replaced with concrete principles and governance rules.
+Version change: 1.0.0 → 1.0.1
+Bump rationale: Patch amendment to align branch naming governance with the
+configured branch convention and preserve stable numeric spec folder IDs.
 
-Modified principles: N/A (initial adoption)
-Added sections:
-  - Core Principles
-    - I. Code Quality (NON-NEGOTIABLE)
-    - II. Testing Standards (NON-NEGOTIABLE)
-    - III. User Experience Consistency
-    - IV. Performance Requirements
-  - Quality Gates & Tooling
-  - Development Workflow
-  - Governance
+Modified principles:
+  - Development Workflow (branch naming rule updated)
+Added sections: None
 Removed sections: None
 
 Templates requiring updates:
-  - ✅ .specify/templates/plan-template.md (Constitution Check gate references
-       the four principles below; no structural change required)
-  - ✅ .specify/templates/spec-template.md (no changes needed; UX/perf
-       constraints already accommodated via NEEDS CLARIFICATION pattern)
-  - ✅ .specify/templates/tasks-template.md (testing-first task ordering
-       remains aligned with Principle II)
-  - ✅ .github/prompts/speckit.constitution.prompt.md (no outdated references)
+    - ✅ .specify/templates/plan-template.md (no structural update required)
+    - ✅ .specify/templates/spec-template.md (no update required)
+    - ✅ .specify/templates/tasks-template.md (no update required)
+    - ✅ .specify/extensions/branch-convention/ (rule now explicitly recognized)
 
 Follow-up TODOs:
-  - TODO(RATIFICATION_DATE): Recorded as 2026-04-28 (initial adoption); revise
-    if project history predates this date.
+  - None
 -->
 
 # Todo App Spec Kit Constitution
@@ -138,8 +127,9 @@ overrides are not permitted.
 - The `Constitution Check` gate in `plan-template.md` MUST be evaluated against
   the four principles above; violations MUST be either resolved or recorded in
   the plan's Complexity Tracking table with a defensible rationale.
-- Branches are short-lived (≤ 5 working days when feasible) and named
-  `###-feature-slug` to match the spec directory.
+- Branches are short-lived (≤ 5 working days when feasible) and MUST follow
+  the active project branch convention in `.specify/branch-convention.yml`;
+  spec directories MUST remain `###-feature-slug` for stable feature IDs.
 - Commit messages MUST be descriptive; merge commits MUST link the spec and
   any related issues.
 - Every PR MUST include: a summary of intent, the principle(s) it touches, and
@@ -176,4 +166,4 @@ Compliance review:
 - A quarterly audit MUST sample recent merges to verify gates were honored and
   to surface drift; findings feed back into amendments.
 
-**Version**: 1.0.0 | **Ratified**: 2026-04-28 | **Last Amended**: 2026-04-28
+**Version**: 1.0.1 | **Ratified**: 2026-04-28 | **Last Amended**: 2026-04-29

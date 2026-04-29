@@ -1,0 +1,55 @@
+convention:
+  # Branch pattern: type prefix with kebab-case feature name (e.g., feat/user-auth)
+  branch_pattern: "{type}/{kebab}"
+  
+  # Folder pattern: sequence-number with kebab-case (keeps specs flat, e.g., 001-user-auth)
+  folder_pattern: "{seq}-{kebab}"
+  
+  # Type prefixes for branch naming
+  type_prefix:
+    feature: "feat"
+    bugfix: "fix"
+    hotfix: "hotfix"
+    refactor: "refactor"
+    docs: "docs"
+  
+  # Default branch type when not specified
+  default_type: "feat"
+  
+  # Sequence number padding (3 digits: 001, 002, etc.)
+  seq_padding: 3
+  seq_start: 1
+  
+  # Date format for date-based branches (YYYYMMDD format)
+  date_format: "YYYYMMDD"
+  
+  # Ticket ID pattern (regex) - adjust per your ticketing system
+  ticket_pattern: "[A-Z]+-[0-9]+"
+  
+  # Maximum total branch name length (Git safe limit)
+  max_length: 60
+  
+  # Separator character for multi-word names
+  separator: "-"
+  
+  # Convert names to lowercase
+  lowercase: true
+
+examples:
+  - preset: "Feature branch"
+    type: "feature"
+    summary: "user auth flow"
+    branch: "feat/user-auth"
+    folder: "001-user-auth"
+  
+  - preset: "Bug fix"
+    type: "bugfix"
+    summary: "login validation"
+    branch: "fix/login-validation"
+    folder: "002-login-validation"
+  
+  - preset: "Hotfix"
+    type: "hotfix"
+    summary: "security patch"
+    branch: "hotfix/security-patch"
+    folder: "003-security-patch"
