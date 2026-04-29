@@ -1,0 +1,196 @@
+/**
+ * TodoItem component styles
+ */
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--duration-fast) var(--ease-default);
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background-color: var(--color-gray-50);
+}
+
+/* Checkbox wrapper for custom styling */
+.todo-item__checkbox-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Hide native checkbox but keep it accessible */
+.todo-item__checkbox {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Custom checkbox appearance */
+.todo-item__checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-gray-400);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+/* Checked state */
+.todo-item__checkbox:checked + .todo-item__checkbox-custom {
+  background-color: var(--color-success-500);
+  border-color: var(--color-success-500);
+}
+
+.todo-item__checkbox:checked + .todo-item__checkbox-custom::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--color-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Focus state */
+.todo-item__checkbox:focus-visible + .todo-item__checkbox-custom {
+  box-shadow: var(--focus-ring);
+}
+
+/* Hover state */
+.todo-item__checkbox:hover + .todo-item__checkbox-custom {
+  border-color: var(--color-gray-500);
+}
+
+.todo-item__checkbox:checked:hover + .todo-item__checkbox-custom {
+  background-color: var(--color-success-600);
+  border-color: var(--color-success-600);
+}
+
+/* Todo text */
+.todo-item__text {
+  flex: 1;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  word-break: break-word;
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+.todo-item__text--completed {
+  text-decoration: line-through;
+  color: var(--color-text-completed);
+}
+
+/* Editing state */
+.todo-item--editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+/* Action buttons container */
+.todo-item__actions {
+  display: flex;
+  gap: var(--space-2);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-default);
+}
+
+.todo-item:hover .todo-item__actions,
+.todo-item:focus-within .todo-item__actions {
+  opacity: 1;
+}
+
+/* Edit actions container */
+.todo-item__edit-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+/* Common button styles */
+.todo-item__button {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  font-weight: var(--font-weight-medium);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  min-height: var(--min-touch-target);
+  transition: all var(--duration-fast) var(--ease-default);
+}
+
+.todo-item__button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Edit button */
+.todo-item__button--edit {
+  color: var(--color-primary-600);
+  background-color: transparent;
+}
+
+.todo-item__button--edit:hover {
+  background-color: var(--color-primary-50);
+}
+
+/* Delete button */
+.todo-item__button--delete {
+  color: var(--color-error-600);
+  background-color: transparent;
+}
+
+.todo-item__button--delete:hover {
+  background-color: var(--color-error-50);
+}
+
+/* Save button */
+.todo-item__button--save {
+  color: var(--color-white);
+  background-color: var(--color-primary-600);
+}
+
+.todo-item__button--save:hover {
+  background-color: var(--color-primary-700);
+}
+
+/* Cancel button */
+.todo-item__button--cancel {
+  color: var(--color-gray-600);
+  background-color: var(--color-gray-100);
+}
+
+.todo-item__button--cancel:hover {
+  background-color: var(--color-gray-200);
+}
+
+/* Edit input */
+.todo-item__edit-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  border: 2px solid var(--color-border-focus);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.todo-item__edit-input:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
